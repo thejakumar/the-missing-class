@@ -1,0 +1,19 @@
+One question. Three different AIs, in three different places. My program talks to the first one. To make it talk to the other two, how much of it do I have to rewrite? All of it, half of it, or one word? Pick one. Hold on to that guess. By the end of this video, you'll be switching between all three yourself.
+
+Welcome to The Missing Class.
+
+Day three. First, the puzzle from day two: make the last thanks cost the same as the first. You send only the new line, instead of the whole chat. The cost drops, but now Nori has no idea who Asha is. Memory costs tokens. And one from day one. Which one runs the model: your program, or the server? The server. So if we want a different AI, the program can stay. We just send the letter to a different address.
+
+And here's the lucky part: many AI services accept the same kind of letter. So only three things change. The address says which server gets the letter. The key proves that it's you. And the model says which AI should answer. Our first stop is your own laptop, with Ollama. It's free, and it doesn't need a real key. The second is Groq, with a Q. It runs open models online, very fast, and it has a free plan. The third is OpenAI, where you pay for every token. You can skip that one and still follow along.
+
+Before we write any code, let's talk about that key, because this is where people get hurt. A key works like a bank card. Whoever has it can spend your money. So never type it into your code. Share that file once, and your key is out. Keep it in your terminal instead, under a name. Your program asks for the name, and the terminal hands over the key. Quick check. You send your program to a friend. Does your key go with it? No. The code only knows the key's name.
+
+Now the program. We only add one idea: choose. This little table has one row for each AI: its address, the name of its key, and its model. This line picks the row. Right now, it says laptop. And everything below is day one again: connect, ask, show. It just reads the address, the key and the model from the row you picked.
+
+Now you're the detective. You switch to Groq, run it, and get this: error 401, invalid API key. Did the letter go to the wrong address, or is it the key? It's the key. The letter did arrive. Someone read it, and said: I don't know you. So set the key in this same terminal window, and run it again.
+
+Now, back to your guess. With laptop, Nori answers. Change that word to Groq, and a different AI answers, from a different building. Change it to OpenAI, and there's the third. If you picked one word, you were right. The program never changed. Only the letter's destination did. So use your laptop when it's private, a fast service when you're in a hurry, and a bigger model when the question is hard.
+
+Without looking back: which three things change from one AI to the next? The address. The key. And the model. Now your puzzle. Ask two of them the same question in a single run. You only need to turn one line into a loop. But look closely at the answers. Ask the same AI twice, and even then the words change. In day four, we find out why, and take control of it.
+
+Want the notes and the code? They're free at themissingclassonline.com.

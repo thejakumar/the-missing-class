@@ -1,0 +1,19 @@
+I send an AI one word: thanks. Later, at the end of a long chat, I send that same word again. Does the second thanks cost the same, or more? Pick one before we count. Keep that guess. By the end, you'll have a program that counts it for you, and you'll know exactly what you're paying for.
+
+Welcome to The Missing Class.
+
+Day two. First, the puzzle from day one: how do you get Nori to know your name? You put the name in the second letter, right next to the question. It works because Nori only knows what's in the letter. So chat apps quietly do the same thing: with every new message, they send the earlier ones again. Remember that. It's half of today's answer.
+
+Here's the other half. Nori doesn't read letters, or even whole words. Your text is cut into small pieces, called tokens, and each piece becomes a number. Some words stay whole, and some get split. The name Asha becomes two pieces. In English, one token is about four letters. Other languages can need far more: in our model, thank you is two tokens in English, and twenty in Telugu. Quick check. How many tokens are in: what is my name? Look closely. Five. Four words, and the question mark is a token too.
+
+So why does anyone charge by the token? Because tokens are the work. Nori has to read every token you send, and then write the answer one token at a time. So online services set two prices: one for tokens in, and one for tokens out. Out costs more, often about five times more. On your own laptop there's no bill. You pay in time instead: more tokens, longer wait.
+
+Now let's count. Connect, ask and show are the same as day one, so we only add two ideas. Count. Every response comes back with a receipt, called usage. It says how many tokens went in, and how many came out. Price. Multiply each count by its price, add them up, and divide by a million, because prices are per million tokens. Run it with one word, thanks, and here's the receipt.
+
+Now you're the detective. Thanks, with its exclamation mark, is only two tokens. But the receipt says twenty-seven went in. Is the counter broken, or was something else in the letter? Something else. Every letter travels in an envelope: small notes that say who is speaking, and where each message starts and ends. Nori reads those too.
+
+Now, back to your guess. This program chats for five messages, and sends the whole chat every time. The first message is thanks, and so is the last. Watch the tokens going in. If you picked more, you were right. It's the same word, with over ten times the tokens. You're not paying for the word. You're paying for everything Nori reads before it. Some services give a discount on text they've just read, but the chat still keeps growing.
+
+Without looking back: which two things do you pay for? Tokens in, and tokens out. Now your puzzle. Change one word in this program, so that the last thanks costs the same as the first. Then work out what Nori loses. So far, we've only talked to one AI. In day three, the same program talks to three of them, and you'll be surprised how little we rewrite.
+
+Want the notes and the code? They're free at themissingclassonline.com.
