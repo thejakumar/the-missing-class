@@ -60,7 +60,7 @@ window.tmcme = (() => {
     note.append('Free, and only you can see your details here, apart from the channel owner. We keep your name, email, visits and finished days. ', el('a', { href: 'privacy.html', textContent: 'Privacy' }));
     show(...say("Nori doesn't know your name yet", 'Day 1 shows that an AI only knows what you tell it. So tell it.'),
       el('ul', {}, ...['Unlock the Day 1 bonus: an AI that remembers you', 'Find out your learner number', 'Keep your finished days on every device'].map(t => el('li', { textContent: t }))), spot, note);
-    if (!c.google) { spot.append(el('b', { textContent: 'Sign-in opens soon.' })); return; }
+    if (!c.google || !window.isSecureContext) { spot.append(el('b', { textContent: 'Sign-in opens soon.' })); return; }
     try {
       if (!(window.google && google.accounts)) await load('https://accounts.google.com/gsi/client');
       const [raw, hashed] = await nonce(); lastNonce = raw;
