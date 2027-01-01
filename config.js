@@ -3,5 +3,5 @@
 window.TMC = {
   url: "https://iqvecanjvlutuslkywet.supabase.co",
   key: "sb_publishable_eY8zyEJxsltx-uDQCk8w2g_fUEZFSYr",
-  google: ""
+  google: "568225759740-npiqd4uhdhlatsan9u7as65culr8f8ic.apps.googleusercontent.com"
 };
