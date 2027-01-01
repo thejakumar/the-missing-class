@@ -1,4 +1,7 @@
-// From Supabase: Project Settings. Only the PUBLISHABLE key (sb_publishable_...) goes here.
-// Never put a secret key (sb_secret_... or service_role) in this file: everyone can read it.
-// Leave both empty and the site still works, just without the shared counts.
-window.TMC = { url: "", key: "" };
+// Everything here is public by design. Only the PUBLISHABLE Supabase key (sb_publishable_...) and the
+// Google client ID go here. Never a secret key (sb_secret_...), a service_role key or a Google client secret.
+window.TMC = {
+  url: "https://iqvecanjvlutuslkywet.supabase.co",
+  key: "sb_publishable_eY8zyEJxsltx-uDQCk8w2g_fUEZFSYr",
+  google: ""
+};

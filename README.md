@@ -9,9 +9,11 @@ Plain HTML, CSS and JavaScript. No framework and nothing to install.
 | `course.json` | All 60 days, and which ones are live |
 | `build.py` | Makes `index.html` and `day-01.html` from `course.json` |
 | `site.css`, `fonts/`, `img/`, `art.json` | The look and the drawings |
-| `config.js` | Supabase address and publishable key |
+| `config.js` | Supabase address, publishable key and Google client ID (all public) |
 | `db.js` | Sends guesses and shows the shared counts |
-| `supabase/schema.sql` | Creates the two tables and three functions |
+| `member.js` | Google sign-in, learner number, saved progress, locked bonuses |
+| `supabase/` | The SQL that made the database, in order |
+| `vendor/` | The Supabase browser library |
 
 ## Change something
 
@@ -23,8 +25,10 @@ To show the Day 1 video, put its YouTube ID in `course.json` under `live`, `1`, 
 
 ## Database
 
-1. Create a free Supabase project.
-2. Run `supabase/schema.sql` once in its SQL editor.
-3. Put the project URL and the **publishable** key in `config.js`. Never commit a secret key.
+Supabase project `the-missing-class`. Both SQL files have already been run there, so only run them on a new project.
 
-The site stores a random ID, a yes or no guess, and which days are marked done. No names or emails. If the database is paused or offline, the lessons still work.
+- See who has joined: Supabase, Table Editor, `tmc_member_list`.
+- Locked bonuses live only in the `tmc_bonus` table. Never put their text in this repository, because anyone can read it.
+- Never commit a Supabase secret key or the Google client secret.
+
+Lessons work without the database and without signing in.
