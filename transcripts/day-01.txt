@@ -1,0 +1,17 @@
+I'm about to tell an AI my name. One second later, I'll ask for it back. Will it remember? Pick yes or no, before I run it. Hold on to that guess. By the end of this video, you'll run the test yourself, and you'll know why it happens.
+
+Day one. This is Nori. Nori is our model. Nori has read a huge amount of text, and is very good at one thing: working out which words come next. But Nori has no hands, no notebook, and knows nothing about you. Over sixty days, we'll fix all three. Building what a model is missing: that's AI engineering.
+
+You can't talk to Nori directly. You send a letter. Your program writes a request. Inside are two things: the name of the model, and your text. A server takes the letter, and hands it to Nori. Nori writes the answer one small piece at a time, and the server sends it back. That's the response. Quick check. Which one runs the model: your program, or the server? The server. Your program only sends letters, and reads the replies.
+
+So we need a server. Ours is called Ollama. It's free, and it runs on your own laptop. Install it. Download a model, about two gigabytes. And add the Python library. That's the whole setup, and you only do it once. Less than eight gigabytes of memory? Use the smaller 1B model, or run one online. Both are in the description.
+
+Now the program. Thirteen lines, but only three ideas. Connect. This is the server's address. Localhost just means: this computer. Ask. The name of the model, and your text. The same two things that went in the letter. Show. Print the answer. Connect, ask, show. Run it, and Nori replies.
+
+Now you're the detective. You run it, and you get this: connection error. Is the mistake in your code, or is the server not running? It's the server. The letter had nowhere to go. Open Ollama, and run it again.
+
+Now, back to your guess. Two requests. First: my name is Asha. Then: what is my name? And Nori says: I don't know your name. If you picked no, you were right. But here's the strange part. Nori didn't forget. Each request is a separate letter. And Nori reads every letter as if it's the first one ever. The second letter never mentioned Asha. So there was nothing to remember.
+
+Without looking back: what are the three steps of the program? Connect. Ask. Show. Now a puzzle to finish on your own. Change only the text of the second request, so that Nori gets the name right. You can do it in one line. But that fix has a cost, and it grows with every message. In day two, we find out what you're really paying for.
+
+Want the notes and the code? They're free at themissingclassonline.com.

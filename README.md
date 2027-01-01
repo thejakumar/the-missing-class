@@ -23,6 +23,10 @@ Plain HTML, CSS and JavaScript. No framework and nothing to install.
 
 To show the Day 1 video, put its YouTube ID in `course.json` under `live`, `1`, `video`, and build again.
 
+## Search engines
+
+`build.py` also writes the titles, descriptions, sharing previews, structured data, `sitemap.xml`, `robots.txt` and `404.html`. When a new day goes live, add its `video`, `date` and `length` in `course.json`, change `updated`, put its words in `transcripts/`, and build again.
+
 ## Database
 
 Supabase project `the-missing-class`. Both SQL files have already been run there, so only run them on a new project.
