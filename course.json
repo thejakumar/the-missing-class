@@ -1,5 +1,5 @@
 {"youtube":"https://www.youtube.com/@TheMissingClass","academy":"https://thejakumar.github.io/ai-engineering-academy/",
-"live":{"1":{"page":"day-01.html","video":null}},
+"live":{"1":{"page":"day-01.html","video":"UbRrlsk55ao"}},
 "stops":[
 {"t":"First calls","b":"Study buddy","g":"Nori gets a memory","d":["Why AI forgets your name","Tokens: what you pay for and why","One script, three AI providers","Controlling length and randomness","Giving the model a job description","Why chatbots forget, and the fix","Build day: study buddy"]},
 {"t":"Prompts","b":"Support bot","g":"Nori learns to follow instructions","d":["The four parts of a clear prompt","Show, don't describe: examples in prompts","Splitting a hard task into steps","Getting data back, not prose","Summarise, rewrite, extract","Testing a prompt like code","Keeping a chatbot on topic and safe","Build day: support bot"]},
