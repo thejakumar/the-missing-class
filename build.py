@@ -1,5 +1,5 @@
 """Build the site from course.json. Run: python3 build.py"""
-import json,html
+import json,html,datetime as dt
 from lessons import LESSONS
 C=json.load(open('course.json')); A=json.load(open('art.json')); esc=html.escape
 LOGO='<svg viewBox="-95 -95 190 190" role="img" aria-label="The Missing Class logo"><circle r="95" fill="#0F1418"/>'+''.join(f'<rect x="{x*45.5-19.5}" y="{y*45.5-19.5}" width="39" height="39" rx="7" fill="#58C4E0"/>' for y in(-1,0,1) for x in(-1,0,1) if x or y)+'<rect x="-18" y="-17" width="36" height="36" rx="6" fill="none" stroke="#C9A045" stroke-width="2.2" stroke-dasharray="5 4"/><rect x="-16" y="-16" width="32" height="32" rx="6" fill="#FFD562" transform="translate(8.5 -9.5) rotate(-10)"/></svg>'
@@ -126,12 +126,18 @@ cssN=css1+"""
 .tks{display:flex;flex-wrap:wrap;gap:8px}.tks span{border:3px solid var(--ink);border-radius:9px;background:#fff;padding:4px 14px;font-weight:800;font-size:26px}.tks .y{background:var(--yel)}
 .bars p{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 52px;gap:12px;align-items:center;margin:8px 0;max-width:none}.bars i{display:block;height:28px;background:#DCE8FB;border:3px solid var(--ink);border-radius:6px}.bars p:first-child i,.bars p:last-child i{background:var(--yel)}@media(max-width:600px){.bars p{grid-template-columns:minmax(0,1fr) 52px}.bars span{grid-column:1/-1}}"""
 jsN=js1.split("const guess=g=>")[0]+"""const D=DAY;const guess=g=>{document.querySelectorAll('#g .btn').forEach(b=>{b.classList.toggle('on',b.dataset.g==g);b.setAttribute('aria-pressed',b.dataset.g==g)});$('gs').textContent=g?'Guess saved. Now find out.':''};document.querySelectorAll('#g .btn').forEach(b=>b.onclick=()=>{set('tmc-guess-'+D,b.dataset.g);guess(b.dataset.g)});guess(get('tmc-guess-'+D));
-"""+js1[js1.index("const tog="):js1.index("const o=()=>")].replace("'I ran it. What happened?'","$('ran').textContent").replace("'tmc-done-1'","'tmc-done-'+D").replace("Day 1 done. Nice work!","Day '+D+' done. Nice work!").replace("Mark Day 1 done","Mark Day '+D+' done").replace("tmcdb.finish(1);tmcme.done(1)","tmcdb.finish(D);tmcme.done(D)")+"}"
+"""+js1[js1.index("const tog="):js1.index("const o=()=>")].replace("'I ran it. What happened?'","$('ran').textContent").replace("'tmc-done-1'","'tmc-done-'+D").replace("Day 1 done. Nice work!","Day '+D+' done. Nice work!").replace("Mark Day 1 done","Mark Day '+D+' done").replace("tmcdb.finish(1);tmcme.done(1)","tmcdb.finish(D);tmcme.done(D)")+"const w=$('vw');if(w&&w.dataset.at&&Date.now()>=Date.parse(w.dataset.at))w.innerHTML=w.dataset.f}"
 for n,d in LESSONS.items():
     l=C['live'].get(str(n))
     if not l: continue
     tr=''.join(f'<p>{esc(x,quote=False)}</p>' for x in open(f'transcripts/day-{n:02}.txt').read().strip().split('\n\n'))
-    vid=f'<iframe src="https://www.youtube-nocookie.com/embed/{l["video"]}" title="Day {n} video" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><details class="box tr"><summary><b>Read the transcript</b></summary>{tr}</details>'
+    when=dt.datetime.fromisoformat(l['date']) if l['video'] else None; out=bool(when) and when<=dt.datetime.now(dt.timezone.utc)
+    frame=f'<iframe src="https://www.youtube-nocookie.com/embed/{l["video"]}" title="Day {n} video" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+    still=f'<img src="{d["img"]}" width="1280" height="720" alt="{esc(d["alt"])}">'
+    note=f'The video goes live on YouTube on {when:%A, %B} {when.day} at {when.hour%12 or 12}:{when:%M %p} Eastern time.' if when else 'The video goes live on YouTube soon.'
+    hold=f' data-at="{l["date"]}" data-f="{esc(frame)}"' if when else ''
+    vid=frame if out else f'<div id="vw"{hold}>{still}<p class="soon">{note} Everything you need is below.</p></div>'
+    vid+=f'<details class="box tr"><summary><b>Read the transcript</b></summary>{tr}</details>'
     run=code(d['code'][0],d['code'][1])+code(d['code'][2]) if d['code'] else ''; lab='I ran it. What happened?' if run else 'Show what changes'
     b=f"""<main><section class="band top"><div class="in nar"><p class="crumb"><a href="./#stop-1">{d['crumb']}</a></p><h1>{d['h1']}</h1><p>{d['intro']}</p><div class="vid">{vid}</div><p>{d['need']}</p></div></section>
 {d['body'](code)}
@@ -141,7 +147,8 @@ for n,d in LESSONS.items():
 <section class="band"><div class="in nar fin"><svg viewBox="-215 -215 430 360" width="210" aria-hidden="true">{nori('happy',(9,-4))}</svg><div><h2>{d['recall'][0]}</h2><p><button class="btn w" id="rc">Check yourself</button> <b id="rca" hidden>{d['recall'][1]}</b></p><p><button class="btn" id="dn">Mark Day {n} done</button> <button type="button" class="lnk out" id="kp" data-signin hidden>Saved on this device only. Keep it everywhere</button></p><p>{nxt(n,d['nxt'])}</p></div></div></section></main>"""
     P=l['page']; ld=[ORG,{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI engineering in 60 days","item":BASE},{"@type":"ListItem","position":2,"name":d['h1']}]},
      {**ld1[2],"@id":BASE+P+"#lesson","name":d['h1'],"url":BASE+P,"description":d['desc'],"teaches":d['teaches']},
-     {"@type":"VideoObject","name":d['video'],"description":d['desc'],"thumbnailUrl":[BASE+d['img']],"uploadDate":l['date'],"duration":l['length'],"embedUrl":f"https://www.youtube.com/embed/{l['video']}","inLanguage":"en","publisher":{"@id":BASE+"#org"}}]
+     {"@type":"VideoObject","name":d['video'],"description":d['desc'],"thumbnailUrl":[BASE+d['img']],"uploadDate":l.get('date'),"duration":l.get('length'),"embedUrl":f"https://www.youtube.com/embed/{l['video']}","inLanguage":"en","publisher":{"@id":BASE+"#org"}}]
+    if not out: ld.pop()
     open(P,'w').write(page(d['title'],d['desc'],b,jsN.replace('DAY;',f'{n};',1),cssN,path=P,img=d['img'],alt=d['alt'],ld=ld))
 # ---- privacy
 pr=f'''<main><section class="band wh"><div class="in nar pv"><h1>Privacy</h1><p>The Missing Class is a free YouTube channel and learning site. You can use every lesson without an account.</p>
